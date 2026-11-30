@@ -1,0 +1,20 @@
+# Maven
+target/
+*.war
+*.jar
+!.mvn/wrapper/*.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db
