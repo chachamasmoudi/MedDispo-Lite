@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace patient | MedDispo Lite</title><link rel="icon" href="/assets/images/logo.svg"><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="nav"></div>
+<main class="sec"><div class="wrap">
+  <h1>Espace patient</h1>
+  <form id="f" class="row">
+    <label>Nom du médicament<input id="nom" placeholder="Paracétamol, amoxicilline…" autocomplete="off"></label>
+    <label>Ville<select id="ville"><option value="">Toutes les villes</option></select></label>
+    <button class="btn">Rechercher</button>
+  </form>
+  <h2>Médicaments</h2><div id="meds" class="grid"></div>
+  <section id="pharm"></section>
+</div></main>
+<div id="foot"></div>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/patient.js"></script>
+</body></html>
