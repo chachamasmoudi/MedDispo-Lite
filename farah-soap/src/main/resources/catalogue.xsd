@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xs:simpleType name="CodeAMM">
+        <xs:restriction base="xs:string"><xs:pattern value="AMM-[0-9]{6}"/></xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Forme">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="COMPRIME"/><xs:enumeration value="GELULE"/><xs:enumeration value="SIROP"/>
+            <xs:enumeration value="INJECTABLE"/><xs:enumeration value="POMMADE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="QuantiteMax">
+        <xs:restriction base="xs:int"><xs:minInclusive value="1"/><xs:maxInclusive value="100"/></xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="catalogue">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="medicament" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="codeAMM" type="CodeAMM"/>
+                            <xs:element name="nom" type="xs:string"/>
+                            <xs:element name="dosage" type="xs:positiveInteger"/>
+                            <xs:element name="forme" type="Forme"/>
+                            <xs:element name="laboratoire" type="xs:string"/>
+                            <xs:element name="generique" type="xs:boolean"/>
+                            <xs:element name="quantiteMaxDepannage" type="QuantiteMax"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
