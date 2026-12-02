@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Données FICTIVES à des fins pédagogiques -->
+<catalogue>
+    <medicament>
+        <codeAMM>AMM-100001</codeAMM><nom>Paracetamol</nom><dosage>500</dosage><forme>COMPRIME</forme>
+        <laboratoire>Adwya</laboratoire><generique>true</generique><quantiteMaxDepannage>20</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100002</codeAMM><nom>Amoxicilline</nom><dosage>1000</dosage><forme>GELULE</forme>
+        <laboratoire>Medis</laboratoire><generique>true</generique><quantiteMaxDepannage>10</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100003</codeAMM><nom>Ibuprofene</nom><dosage>400</dosage><forme>COMPRIME</forme>
+        <laboratoire>Saiph</laboratoire><generique>true</generique><quantiteMaxDepannage>15</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100004</codeAMM><nom>Metformine</nom><dosage>850</dosage><forme>COMPRIME</forme>
+        <laboratoire>Unimed</laboratoire><generique>true</generique><quantiteMaxDepannage>30</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100005</codeAMM><nom>Amlodipine</nom><dosage>5</dosage><forme>COMPRIME</forme>
+        <laboratoire>Adwya</laboratoire><generique>false</generique><quantiteMaxDepannage>30</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100006</codeAMM><nom>Omeprazole</nom><dosage>20</dosage><forme>GELULE</forme>
+        <laboratoire>Medis</laboratoire><generique>true</generique><quantiteMaxDepannage>14</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100007</codeAMM><nom>Salbutamol</nom><dosage>2</dosage><forme>SIROP</forme>
+        <laboratoire>Saiph</laboratoire><generique>false</generique><quantiteMaxDepannage>5</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100008</codeAMM><nom>Ceftriaxone</nom><dosage>1000</dosage><forme>INJECTABLE</forme>
+        <laboratoire>Unimed</laboratoire><generique>true</generique><quantiteMaxDepannage>6</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100009</codeAMM><nom>Diclofenac</nom><dosage>1</dosage><forme>POMMADE</forme>
+        <laboratoire>Adwya</laboratoire><generique>true</generique><quantiteMaxDepannage>5</quantiteMaxDepannage>
+    </medicament>
+    <medicament>
+        <codeAMM>AMM-100010</codeAMM><nom>Atorvastatine</nom><dosage>20</dosage><forme>COMPRIME</forme>
+        <laboratoire>Medis</laboratoire><generique>false</generique><quantiteMaxDepannage>30</quantiteMaxDepannage>
+    </medicament>
+</catalogue>
