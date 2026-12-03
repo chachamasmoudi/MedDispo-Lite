@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace pharmacien | MedDispo Lite</title><link rel="icon" href="/assets/images/logo.svg"><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="nav"></div>
+<main class="sec"><div class="wrap">
+  <h1>Espace pharmacien</h1>
+  <div class="row">
+    <label>Ma pharmacie<select id="pharmacie"></select></label>
+    <label>Rechercher dans mon stock<input id="q" placeholder="Nom du médicament"></label>
+  </div>
+  <div id="kpi" class="kpi"></div>
+  <div id="stock" class="tw"></div>
+  <h2 style="margin-top:36px">Ajouter un médicament au stock</h2>
+  <form id="add" class="row">
+    <label>Médicament<select id="addMed" required></select></label>
+    <label>Quantité<input id="addQte" type="number" min="0" step="1" value="1" required></label>
+    <button class="btn">Ajouter au stock</button>
+  </form>
+</div></main>
+<dialog id="dlgEdit"><form method="dialog" id="edit"><h3 id="editT"></h3>
+  <label>Nouvelle quantité<input id="editQte" type="number" min="0" step="1" required></label>
+  <div class="acts"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn">Enregistrer</button></div></form></dialog>
+<dialog id="dlgDel"><h3>Supprimer du stock</h3><p id="delT"></p>
+  <div class="acts"><button type="button" class="btn ghost" data-close>Annuler</button><button type="button" class="btn danger" id="delOk">Supprimer</button></div></dialog>
+<div id="foot"></div>
+<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/soap.js"></script><script src="/js/pharmacien.js"></script>
+</body></html>
