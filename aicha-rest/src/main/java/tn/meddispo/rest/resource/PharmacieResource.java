@@ -43,9 +43,11 @@ public class PharmacieResource {
 
     // GET /api/pharmacies?ville=Sfax&medicament=2  -> pharmacies de la ville qui ont ce médicament en stock
     // GET /api/pharmacies?ville=Sfax               -> toutes les pharmacies de la ville
+    // GET /api/pharmacies?ville=Sfax&medicament=2&deGarde=true
     @GET
     public List<Pharmacie> lister(@QueryParam("ville") String ville,
-                                  @QueryParam("medicament") Long medId) {
+                                  @QueryParam("medicament") Long medId,
+                                  @QueryParam("deGarde") Boolean deGarde) {
         EntityManager em = JpaUtil.em();
         try {
             boolean avecVille = ville != null && !ville.isBlank();
@@ -53,14 +55,17 @@ public class PharmacieResource {
             if (medId != null) {
                 jpql = "select distinct s.pharmacie from Stock s"
                         + " where s.medicament.id = :med and s.quantite > 0"
-                        + (avecVille ? " and lower(s.pharmacie.ville) = :v" : "");
+                        + (avecVille ? " and lower(s.pharmacie.ville) = :v" : "")
+                        + (deGarde != null ? " and s.pharmacie.deGarde = :g" : "");
             } else {
                 jpql = "select p from Pharmacie p where 1 = 1"
-                        + (avecVille ? " and lower(p.ville) = :v" : "");
+                        + (avecVille ? " and lower(p.ville) = :v" : "")
+                        + (deGarde != null ? " and p.deGarde = :g" : "");
             }
             TypedQuery<Pharmacie> q = em.createQuery(jpql, Pharmacie.class);
             if (medId != null) q.setParameter("med", medId);
             if (avecVille) q.setParameter("v", ville.trim().toLowerCase());
+            if (deGarde != null) q.setParameter("g", deGarde);
             return q.getResultList();
         } finally {
             em.close();
@@ -161,6 +166,33 @@ public class PharmacieResource {
             return Response.ok(s).build();
         } catch (PersistenceException e) {
             return erreur(409, "Contrainte de la base violée : " + e.getMessage());
+        } finally {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            em.close();
+        }
+    }
+    // DELETE /api/pharmacies/3/stocks/2
+    @DELETE
+    @Path("{id}/stocks/{medId}")
+    public Response supprimerStock(@PathParam("id") Long id,
+                                   @PathParam("medId") Long medId) {
+        EntityManager em = JpaUtil.em();
+        try {
+            // La ligne de stock doit exister -> sinon 404
+            Stock s = trouverStock(em, id, medId);
+            if (s == null) {
+                return erreur(404, "Stock introuvable pour la pharmacie " + id
+                        + " et le médicament " + medId);
+            }
+            em.getTransaction().begin();
+            em.remove(s);
+            em.getTransaction().commit();
+            // 204 : suppression réussie, pas de corps
+            return Response.noContent().build();
+        } catch (PersistenceException e) {
+            return erreur(409, "Suppression impossible : " + e.getMessage());
         } finally {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
