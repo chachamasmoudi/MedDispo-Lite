@@ -1,4 +1,5 @@
 // Client SOAP 1.1 : envoie du XML à /soap (relayé par server.js vers http://localhost:8081/meddispo/soap)
+// En mode démo (?mock=1), les réponses viennent de js/mock-data.js (mêmes règles que le vrai service).
 const NS = "http://meddispo.tn/soap";
 const SOAP_MSG = {
   MEDICAMENT_INCONNU: "Médicament absent du catalogue officiel.",
@@ -22,11 +23,23 @@ async function soapCall(op, params) {
 
 const soap = {
   async verifierMedicament(codeAMM) {
+    if (MOCK) {
+      await sleep();
+      const m = DB.m.find(x => x.codeAMM === codeAMM);
+      if (!m) throw new Error(SOAP_MSG.MEDICAMENT_INCONNU);
+      return { codeAMM, nom: m.nom, laboratoire: m.laboratoire, generique: m.generique, max: m.max };
+    }
     const g = await soapCall("verifierMedicament", { codeAMM });
     if (!g("codeAMM")) throw new Error("Réponse SOAP inattendue.");
     return { codeAMM: g("codeAMM"), nom: g("nom"), laboratoire: g("laboratoire"), generique: g("generique") === "true", max: Number(g("quantiteMaxDepannage")) };
   },
   async verifierDepannage(codeAMM, quantite) {
+    if (MOCK) {
+      const m = await this.verifierMedicament(codeAMM);
+      if (!(quantite > 0)) throw new Error(SOAP_MSG.QUANTITE_INVALIDE);
+      if (quantite > m.max) throw new Error(SOAP_MSG.QUANTITE_TROP_ELEVEE);
+      return true;
+    }
     return (await soapCall("verifierDisponibiliteDepannage", { codeAMM, quantite }))("autorise") === "true";
   }
 };

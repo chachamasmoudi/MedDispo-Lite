@@ -6,6 +6,7 @@
 <main class="sec"><div class="wrap">
   <h1>Espace pharmacien</h1>
   <div class="row">
+    <label>Région<select id="region"><option value="">Toutes les régions</option></select></label>
     <label>Ma pharmacie<select id="pharmacie"></select></label>
     <label>Rechercher dans mon stock<input id="q" placeholder="Nom du médicament"></label>
   </div>
@@ -23,6 +24,12 @@
   <div class="acts"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn">Enregistrer</button></div></form></dialog>
 <dialog id="dlgDel"><h3>Supprimer du stock</h3><p id="delT"></p>
   <div class="acts"><button type="button" class="btn ghost" data-close>Annuler</button><button type="button" class="btn danger" id="delOk">Supprimer</button></div></dialog>
+<dialog id="dlgDep"><form id="dep" novalidate><h3 id="depT"></h3>
+  <p class="hint" id="depInfo"></p>
+  <p class="info err" id="depErr" hidden></p>
+  <label>Pharmacie destinataire<select id="depDest" required></select></label>
+  <label>Quantité à envoyer<input id="depQte" type="number" min="1" step="1" required></label>
+  <div class="acts"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn" id="depOk">Vérifier et envoyer</button></div></form></dialog>
 <div id="foot"></div>
-<script src="/js/main.js"></script><script src="/js/api.js"></script><script src="/js/soap.js"></script><script src="/js/pharmacien.js"></script>
+<script src="/js/main.js"></script><script src="/js/regions.js"></script><script src="/js/mock-data.js"></script><script src="/js/api.js"></script><script src="/js/soap.js"></script><script src="/js/pharmacien.js"></script>
 </body></html>

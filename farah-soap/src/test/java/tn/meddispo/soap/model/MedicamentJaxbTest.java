@@ -38,7 +38,8 @@ class MedicamentJaxbTest {
         JAXBContext ctx = JAXBContext.newInstance(Catalogue.class);
         Catalogue c = (Catalogue) ctx.createUnmarshaller()
                 .unmarshal(getClass().getResourceAsStream("/catalogue.xml"));
-        assertEquals(10, c.medicaments.size());
+        assertEquals(30, c.medicaments.size());
         assertEquals("Paracetamol", c.medicaments.get(0).nom);
+        assertEquals("AMM-100030", c.medicaments.get(29).codeAMM);
     }
 }

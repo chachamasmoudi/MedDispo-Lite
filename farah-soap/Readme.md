@@ -15,7 +15,7 @@ mvn exec:java -Dexec.mainClass=tn.meddispo.soap.XPathDemo      # requêtes XPath
 WSDL : http://localhost:8081/meddispo/soap?wsdl
 
 ## Contenu
-- `catalogue.xml` / `catalogue.xsd` : 10 médicaments, validation (code AMM, dosage > 0, forme).
+- `catalogue.xml` / `catalogue.xsd` : 30 médicaments (fichier généré par `tools/generate_seed.py`, mêmes codes AMM que la base MySQL), validation (code AMM, dosage > 0, forme, quantité max de dépannage entre 1 et 100).
 - `RequetesXPath` : recherche par laboratoire, forme pharmaceutique et dosage.
 - `Medicament`, `Catalogue` : modèle JAXB.
 - `MedDispoPort` / `MedDispoServiceImpl` : opérations `verifierMedicament` et `verifierDisponibiliteDepannage`.
@@ -24,4 +24,6 @@ WSDL : http://localhost:8081/meddispo/soap?wsdl
 
 
 ## Intégration avec la partie REST (Aicha)
-Le REST appelle ce service avec l'URL du WSDL ci-dessus (port 8081).
+C'est le front-end (`frontend/js/soap.js`, via le relais `/soap` de `frontend/server.js`) qui appelle ce service sur le port 8081 :
+- `verifierMedicament` affiche la fiche « catalogue officiel » d'un médicament (laboratoire, générique, maximum de dépannage) ;
+- `verifierDisponibiliteDepannage` autorise ou refuse un dépannage entre pharmacies, avant que le service REST ne transfère le stock.
