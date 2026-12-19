@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogue>
+    <medicament>
+        <codeAMM>AMM-12</codeAMM><nom>Test</nom><dosage>500</dosage><forme>COMPRIME</forme>
+        <laboratoire>Adwya</laboratoire><generique>true</generique><quantiteMaxDepannage>20</quantiteMaxDepannage>
+    </medicament>
+</catalogue>
